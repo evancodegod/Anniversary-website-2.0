@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 2-Year Anniversary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    img {
+      loading: lazy;
+    }
+  </style>
+</head>
+<body class="year-2">
+
+  <header>
+    <div class="header-container">
+      <h1>Happy Anniversary</h1>
+      <div class="year-nav">
+        <a href="index.html" class="nav-arrow left-arrow">←</a>
+        <span class="year-label">2nd Year</span>
+      </div>
+      <div class="music-control-group" style="display:flex; align-items:center; gap:0.5rem; margin-left:1rem; color:black;">
+        <button id="prevSongButton" style="padding:0.4rem 0.8rem; font-size:0.95rem; color:black;">←</button>
+        <span id="currentSongLabel" style="font-size:0.95rem; color:black;">Loading song...</span>
+        <button id="nextSongButton" style="padding:0.4rem 0.8rem; font-size:0.95rem; color:black;">→</button>
+        <button id="musicToggleButton" style="padding:0.4rem 0.8rem; font-size:0.95rem; color:black;">Mute music</button>
+      </div>
+    </div>
+    <p></p>
+  </header>
+
+  <section>
+    <div class="memory">
+      <h2>May 2025</h2>
+      <p>Anniversary date, Malcolm Todd and some chess. Pretty good start to our 2nd year I think 🤔</p>
+      
+      <div class="slideshow-container">
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1783.jpeg" style="width:100%" alt="May 2025 Memory 1">
+        </div>
+        
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1825.jpeg" style="width:100%" alt="May 2025 Memory 2">
+        </div>
+        
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1880.jpeg" style="width:100%" alt="May 2025 Memory 3">
+        </div>
+        
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1885.jpeg" style="width:100%" alt="May 2025 Memory 4">
+        </div>
+        
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1888.jpeg" style="width:100%" alt="May 2025 Memory 5">
+        </div>
+        
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_1893.jpeg" style="width:100%" alt="May 2025 Memory 6">
+        </div>
+        <div class="mySlides fade">
+          <img src="photos/May2025/IMG_2003.jpeg" style="width:100%" alt="May 2025 Memory 7">
+        </div>
+        
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+      </div>
+      
+      <div style="text-align:center; margin-top: 15px;">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+        <span class="dot" onclick="currentSlide(6)"></span>
+        <span class="dot" onclick="currentSlide(7)"></span>
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>June 2025</h2>
+      <p>Super fun cottage trip mostly because of the Evan and Emily incident...</p>
+      
+      <div class="photo-collage">
+        <img src="photos/June2025/DSCN2264.jpeg" alt="June 2025 Memory 1" class="photo left">
+        <img src="photos/June2025/IMG_3339.jpeg" alt="June 2025 Memory 3" class="photo right">
+        <img src="photos/June2025/IMG_3349.jpeg" alt="June 2025 Memory 4" class="photo bottom">
+        <img src="photos/June2025/DSCN2242.JPG" alt="June 2025 Memory 2" class="photo middle">
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>July 2025</h2>
+      <p>Here's our Toronto trip, we got smoked in chess by an old asian guy, Drake's favourite peach bellini and Hai Di Lao 🤤</p>
+      
+      <div class="photo-collage">
+        <img src="photos/July2025/IMG_2103.jpeg" alt="July 2025 Memory 1" class="photo left">
+        <img src="photos/July2025/IMG_2104.jpeg" alt="July 2025 Memory 2" class="photo middle">
+        <img src="photos/July2025/IMG_2421.jpeg" alt="July 2025 Memory 3" class="photo right">
+        <img src="photos/July2025/IMG_2433.jpeg" alt="July 2025 Memory 4" class="photo bottom">
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>August 2025</h2>
+      <p>Remember when we watched "Us" at Evan's cottage 😱 and we also both caught fish for the first time</p>
+      
+      <div class="reveal-grid">
+        <div class="reveal-card" onclick="toggleReveal('aug1')">
+          <div class="reveal-overlay">Click me!</div>
+          <img id="aug1" src="photos/August2025/IMG_2248.jpeg" alt="August 2025 Memory 1">
+        </div>
+        <div class="reveal-card" onclick="toggleReveal('aug2')">
+          <div class="reveal-overlay">Click me!</div>
+          <img id="aug2" src="photos/August2025/IMG_2253.jpeg" alt="August 2025 Memory 2">
+        </div>
+        <div class="reveal-card" onclick="toggleReveal('aug3')">
+          <div class="reveal-overlay">Click me!</div>
+          <img id="aug3" src="photos/August2025/IMG_2553.jpeg" alt="August 2025 Memory 3">
+        </div>
+        <div class="reveal-card" onclick="toggleReveal('aug4')">
+          <div class="reveal-overlay">Click me!</div>
+          <img id="aug4" src="photos/August2025/IMG_2495.JPG" alt="August 2025 Memory 4">
+        </div>
+        <div class="reveal-card" onclick="toggleReveal('aug5')">
+          <div class="reveal-overlay">Click me!</div>
+          <img id="aug5" src="photos/August2025/IMG_2620.JPG" alt="August 2025 Memory 5">
+        </div>
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>Sept + Oct + Nov 2025</h2>
+      <p>Looks like somebody was too locked in with school to hang out with me so I had to combine a couple months 🙄 jk, you still managed to be a cutie patootie in all the photos though.</p>
+      <div class="photo-row">
+        <img src="photos/September2025/IMG_2357.jpeg" alt="September 2025 Memory">
+        <img src="photos/October2025/IMG_2442.jpeg" alt="October 2025 Memory">
+        <img src="photos/November2025/DSCN2647.jpeg" alt="November 2025 Memory 1">
+        <img src="photos/November2025/DSCN2652.jpeg" alt="November 2025 Memory 2">
+        <img src="photos/November2025/IMG_2996.jpg" alt="November 2025 Memory 3">
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>December 2025</h2>
+      <p>December 2025 and December 2024 are the two contenders for the BEST MONTH OF MY LIFE and you were there for BOTH!</p>
+      <p class="spin-hint"></p>
+      <div class="photo-scatter-large">
+        <img src="photos/December2025/IMG_2658.jpeg" alt="December 2025 Memory 1" class="scatter-item scatter-1">
+        <img src="photos/December2025/IMG_2666.jpeg" alt="December 2025 Memory 2" class="scatter-item scatter-2">
+        <img src="photos/December2025/IMG_2743.jpeg" alt="December 2025 Memory 3" class="scatter-item scatter-3">
+        <img src="photos/December2025/IMG_3179.jpeg" alt="December 2025 Memory 4" class="scatter-item scatter-4">
+        <img src="photos/December2025/IMG_3196.jpeg" alt="December 2025 Memory 5" class="scatter-item scatter-5">
+        <img src="photos/December2025/IMG_3492.jpeg" alt="December 2025 Memory 6" class="scatter-item scatter-6">
+        <img src="photos/December2025/IMG_4164.jpeg" alt="December 2025 Memory 7" class="scatter-item scatter-7">
+        <img src="photos/December2025/IMG_4355.JPG" alt="December 2025 Memory 8" class="scatter-item scatter-8">
+        <img src="photos/December2025/IMG_4859.jpeg" alt="December 2025 Memory 9" class="scatter-item scatter-9">
+        <img src="photos/December2025/IMG_5200.jpeg" alt="December 2025 Memory 10" class="scatter-item scatter-10">
+        <img src="photos/December2025/IMG_5633.JPG" alt="December 2025 Memory 11" class="scatter-item scatter-11">
+        <img src="photos/December2025/IMG_5748.JPG" alt="December 2025 Memory 12" class="scatter-item scatter-12">
+        <img src="photos/December2025/IMG_5750.JPG" alt="December 2025 Memory 13" class="scatter-item scatter-13">
+        <img src="photos/December2025/8801D751-813C-4FE2-BA4B-C8D78720D567.JPG" alt="December 2025 Memory 14" class="scatter-item scatter-14">
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>March 2026</h2>
+      <p>Lala land live. A life changing experience with a life changing woman 😉</p>
+      <div class="photo-collage">
+        <img src="photos/March2026/IMG_6074.JPG" alt="March 2026 Memory 1" class="photo left">
+        <img src="photos/March2026/IMG_6115.JPG" alt="March 2026 Memory 2" class="photo middle">
+        <img src="photos/March2026/IMG_6152.JPG" alt="March 2026 Memory 3" class="photo right">
+        <img src="photos/March2026/IMG_6159.JPG" alt="March 2026 Memory 4" class="photo bottom">
+      </div>
+    </div>
+
+    <div class="memory">
+      <h2>Anniversary Crossword</h2>
+      <p></p>
+      <div class="crossword-wrapper">
+        <div class="crossword-grid" id="crosswordGrid"></div>
+        <div class="crossword-clues" id="crosswordClues"></div>
+      </div>
+    </div>
+
+  
+  <footer>
+    I'm very sorry about the wait for this, a wonderful woman like you doesn't deserve such a late gift but I hope it was worth the wait. You mean the world to me Kathy, you're my favourite person to talk to, talk about, think about, and I'm beyond grateful to have you. You've built me up to be a better person in an inumerable amount of ways and this is only possible because you are such an amazing and wonderful person yourself. It's unfair how you're so smart, funny, beautiful, and caring all at the same time. But it's even more unfair how I can call you mine. Kathy, I love you so much, these have been the best two years of my life and I can't wait to see what more memories we'll make in the next ONE HUNDRED YEARS.
+  </footer>
+
+  <audio id="songPlayer" preload="auto"></audio>
+
+  <script>
+    let musicMuted = false;
+    let currentSongIndex = 0;
+
+    const playlist = [
+      {
+        src: 'audio/Malcolm Todd - Walk to Class (Official Visualizer).mp3',
+        title: 'Walk to Class'
+      },
+      {
+        src: 'audio/A Complete Unknown _ “It Ain\'t Me, Babe” by Timothée Chalamet and Monica Barbaro.mp3',
+        title: 'It Ain\'t Me, Babe'
+      },
+      {
+        src: 'audio/Jack Harlow - Hello Miss Johnson (Audio).mp3',
+        title: 'Hello Miss Johnson'
+      }
+    ];
+
+    const audioPlayer = document.getElementById('songPlayer');
+
+    function updateMusicButton() {
+      const button = document.getElementById('musicToggleButton');
+      if (!button) return;
+      button.textContent = musicMuted ? 'Unmute music' : 'Mute music';
+    }
+
+    function updateSongLabel() {
+      const label = document.getElementById('currentSongLabel');
+      if (!label) return;
+      const song = playlist[currentSongIndex];
+      label.textContent = song ? song.title : 'No song loaded';
+    }
+
+    function loadCurrentSong() {
+      const song = playlist[currentSongIndex];
+      if (!audioPlayer || !song) return;
+      audioPlayer.src = song.src;
+      audioPlayer.volume = 0.2;
+      audioPlayer.muted = musicMuted;
+      audioPlayer.load();
+      updateSongLabel();
+    }
+
+    function playCurrentSong() {
+      if (!audioPlayer) return;
+      loadCurrentSong();
+      audioPlayer.play().catch(error => {
+        console.warn('Audio playback blocked or failed:', error);
+      });
+    }
+
+    function setMusicMuted(muted) {
+      musicMuted = muted;
+      if (audioPlayer) {
+        audioPlayer.muted = musicMuted;
+      }
+      updateMusicButton();
+    }
+
+    function toggleMusic() {
+      setMusicMuted(!musicMuted);
+    }
+
+    function nextSong() {
+      currentSongIndex = (currentSongIndex + 1) % playlist.length;
+      playCurrentSong();
+    }
+
+    function prevSong() {
+      currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+      playCurrentSong();
+    }
+
+    window.addEventListener('load', () => {
+      const muteButton = document.getElementById('musicToggleButton');
+      const prevButton = document.getElementById('prevSongButton');
+      const nextButton = document.getElementById('nextSongButton');
+
+      if (muteButton) {
+        muteButton.addEventListener('click', toggleMusic);
+      }
+      if (prevButton) {
+        prevButton.addEventListener('click', prevSong);
+      }
+      if (nextButton) {
+        nextButton.addEventListener('click', nextSong);
+      }
+
+      if (audioPlayer) {
+        audioPlayer.addEventListener('ended', nextSong);
+      }
+
+      updateMusicButton();
+      updateSongLabel();
+      playCurrentSong();
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

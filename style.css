@@ -1,0 +1,819 @@
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background: #fff5f8;
+    color: #333;
+    scroll-behavior: smooth;
+  }
+  header {
+    height: 100vh;
+    background: url('your-cover-photo.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+  header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4em;
+    margin: 0;
+  }
+  header p {
+    font-size: 1.5em;
+  }
+  section {
+    padding: 60px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .memory {
+    margin-bottom: 180px;
+    font-family: 'Playfair Display', serif;
+    color: #222;
+  }
+
+  .memory h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .memory img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  .quote {
+    font-style: italic;
+    font-size: 1.2em;
+    text-align: center;
+    margin: 40px 0;
+  }
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.8;
+    background-color: #ffe4ec;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+  .photo-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  }
+
+  .photo-row img {
+  width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  object-fit: cover;
+  }
+
+  .photo-row img:nth-child(2) {
+  margin-top: 40px; /* makes second image a bit lower than the first */
+  }
+
+  .secret-note {
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .secret-note button {
+    background-color: #ff85a2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .secret-note button:hover {
+    background-color: #ff658a;
+  }
+  
+  .note {
+    margin-top: 10px;
+    padding: 15px;
+    background: #fff0f5;
+    border-radius: 12px;
+    display: inline-block;
+    max-width: 400px;
+    font-style: italic;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  /* Hides the note by default */
+  .hidden {
+    display: none;
+  }
+
+  .image-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .image-container img {
+    width: 300px; /* or adjust as you like */
+    border-radius: 12px;
+  }
+  
+  /* Position the button over the image */
+  .secret-note button {
+    position: absolute;
+    top: 30%;       /* halfway down */
+    left: 0%;      /* a bit to the left */
+    transform: translate(-50%, -50%);
+    
+    background-color: #e7afbc;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    font-size: 1em;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  
+  /* Hidden note styling */
+  .note {
+    position: absolute;
+    top: 50%;     /* slightly lower than the button */
+    left: 0%;
+    transform: translate(-50%,-50%);
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    max-width: 200px;
+    display: none;
+    z-index: 10;
+  }
+  
+  .note.hidden {
+    display: none;
+  }
+  
+  .note.visible {
+    display: block;
+  }
+  
+  .photo-collage {
+    position: relative;
+    height: 400px; /* adjust depending on your image sizes */
+    margin: 50px auto;
+    width: 40%;
+    max-width: 1000px;
+  }
+  
+  .photo {
+    width: 180px; /* set width as needed */
+    position: absolute;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .photo-scatter-large {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 1600px;
+    margin: 20px auto 120px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .photo-scatter-large .scatter-item {
+    position: absolute;
+    max-width: 320px;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+    transition: transform 0.25s ease;
+  }
+
+  .confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 16px;
+    border-radius: 3px;
+    opacity: 0.95;
+    animation-name: confetti-fall;
+    animation-duration: 4s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: 1;
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  .photo-scatter-large .scatter-item:hover {
+    transform: scale(1.03);
+    z-index: 20;
+  }
+
+  .photo-scatter-large .scatter-1 { top: 10px; left: 210px; transform: rotate(-5deg); }
+  .photo-scatter-large .scatter-2 { top: 210px; left: 610px; transform: rotate(4deg); }
+  .photo-scatter-large .scatter-3 { top: 340px; left: 140px; transform: rotate(-3deg); }
+  .photo-scatter-large .scatter-4 { top: 490px; left: 560px; transform: rotate(2deg); }
+  .photo-scatter-large .scatter-5 { top: 640px; left: 275px; transform: rotate(-4deg); }
+  .photo-scatter-large .scatter-6 { top: 790px; left: 655px; transform: rotate(3deg); }
+  .photo-scatter-large .scatter-7 { top: 930px; left: 155px; transform: rotate(-2deg); }
+  .photo-scatter-large .scatter-8 { top: 1070px; left: 620px; transform: rotate(5deg); }
+  .photo-scatter-large .scatter-9 { top: 1200px; left: 310px; transform: rotate(-4deg); }
+  .photo-scatter-large .scatter-10 { top: 1340px; left: 690px; transform: rotate(1deg); }
+  .photo-scatter-large .scatter-11 { top: 1485px; left: 185px; transform: rotate(-3deg); }
+  .photo-scatter-large .scatter-12 { top: 240px; left: 320px; transform: rotate(5deg); }
+  .photo-scatter-large .scatter-13 { top: 640px; left: 565px; transform: rotate(-5deg); }
+  .photo-scatter-large .scatter-14 { top: 1045px; left: 370px; transform: rotate(2deg); }
+
+  @media (max-width: 1300px) {
+    .photo-scatter-large { min-height: 1100px; }
+    .photo-scatter-large .scatter-item { max-width: 260px; max-height: 260px; }
+    .photo-scatter-large .scatter-12 { left: 270px; }
+    .photo-scatter-large .scatter-14 { left: 370px; }
+  }
+
+  @media (max-width: 980px) {
+    .photo-scatter-large { min-height: 1300px; }
+    .photo-scatter-large .scatter-item { max-width: 230px; max-height: 230px; }
+    .photo-scatter-large .scatter-8, .photo-scatter-large .scatter-12, .photo-scatter-large .scatter-14 {
+      left: auto;
+      right: 20px;
+    }
+  }
+
+  .photo:hover {
+    transform: scale(1.03);
+  }
+  
+  /* Organic placement */
+  .left {
+    top: 10px;
+    left: 4px;
+    z-index: 2;
+    rotate: -3deg;
+  }
+  
+  .middle {
+    top: 190px;
+    left: 60%;
+    z-index: 3;
+    rotate: 1.5deg;
+  }
+  
+  .right {
+    top: 50px;
+    right: 250px;
+    z-index: 1;
+    rotate: 4deg;
+  }
+  
+  .bottom {
+    top: 100px;
+    right: -420px;
+    z-index: 4;
+    rotate: -2deg;
+  }
+
+  .reveal-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .reveal-card {
+    position: relative;
+    width: 220px;
+    min-height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    cursor: pointer;
+    background: #fef7fb;
+    transition: transform 0.25s ease;
+  }
+
+  .reveal-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .reveal-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .reveal-card.revealed img {
+    opacity: 1;
+  }
+
+  .reveal-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.92);
+    color: #333;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: opacity 0.3s ease;
+  }
+
+  .reveal-card.revealed .reveal-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .spin-hint {
+    margin-top: 16px;
+    color: #555;
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+  .photo-wheel-container {
+    display: flex;
+    justify-content: center;
+    margin: 180px auto 40px;
+  }
+
+  .photo-wheel {
+    position: relative;
+    width: 750px;
+    height: 750px;
+    touch-action: pan-y;
+    --rotation: 0deg;
+    cursor: grab;
+  }
+
+  .photo-wheel.grabbing {
+    cursor: grabbing;
+  }
+
+  .photo-wheel-item {
+    position: absolute;
+    width: 110px;
+    height: 140px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center -320px;
+    transform: rotate(calc(var(--angle) + var(--rotation))) translateY(-280px);
+    transition: transform 0.2s ease;
+  }
+
+  .photo-wheel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    transform: rotate(calc(-1 * (var(--angle) + var(--rotation))));
+    transition: transform 0.2s ease;
+  }
+
+  * {box-sizing:border-box}
+
+/* Crossword styles */
+.crossword-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 40px;
+  width: 100%;
+}
+
+.crossword-grid {
+  display: grid;
+  grid-template-columns: repeat(17, 36px);
+  grid-auto-rows: 36px;
+  gap: 4px;
+  background: #f9f0f7;
+  padding: 16px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.crossword-row {
+  display: contents;
+}
+
+.cell {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  position: relative;
+  border-radius: 8px;
+}
+
+.cell.black {
+  background: #333;
+  border: none;
+}
+
+.cell input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  outline: none;
+  background: transparent;
+  padding: 0;
+}
+
+.cell.numbered::before {
+  content: attr(data-number);
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 10px;
+  color: #555;
+}
+
+.crossword-clues {
+  text-align: left;
+  max-width: 320px;
+}
+
+.crossword-clues h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.crossword-clues p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+.column {
+  float: left;
+  width: 25%;
+  padding: 10px;
+}
+
+/* Style the images inside the grid */
+.column img {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.column img:hover {
+  opacity: 1;
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* The expanding image container (positioning is needed to position the close button and the text) */
+.container {
+  position: relative;
+  display: none;
+}
+
+/* Expanding image text */
+#imgtext {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  color: white;
+  font-size: 20px;
+}
+
+/* Closable button inside the image */
+.closebtn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Position the image container (needed to position the left and right arrows) */
+.Container {
+  position: relative;
+}
+
+/* Hide the images by default */
+.MySlides {
+  display: none;
+}
+
+/* Add a pointer when hovering over the thumbnail images */
+.Cursor {
+  cursor: pointer;
+}
+
+/* Next & previous buttons */
+.Prev,
+.Next {
+  cursor: pointer;
+  position: absolute;
+  top: 40%;
+  width: auto;
+  padding: 16px;
+  margin-top: -50px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Position the "next button" to the right */
+.Next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.Prev:Hover,
+.Next:Hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Number text (1/3 etc) */
+.Numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* Container for image text */
+.Caption-container {
+  text-align: center;
+  background-color: #222;
+  padding: 2px 16px;
+  color: white;
+}
+
+.Row:After {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Six columns side by side */
+.Column {
+  float: left;
+  width: 16.66%;
+}
+
+/* Add a transparency effect for thumnbail images */
+.Demo {
+  opacity: 0.6;
+}
+
+.Active,
+.Demo:Hover {
+  opacity: 1;
+}
+
+.ROW {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+/* Create two equal columns that sits next to each other */
+.COLUMN {
+  flex: 50%;
+  padding: 0 4px;
+}
+
+.COLUMN IMG {
+  margin-top: 8px;
+  vertical-align: middle;
+}
+
+div.scroll-container {
+  background-color: #333;
+  overflow: auto;
+  white-space: nowrap;
+  padding: 10px;
+}
+
+div.scroll-container img {
+  padding: 10px;
+}
+
+/* Header container and year navigation styles */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.year-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+}
+
+.year-label {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5em;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  font-weight: 300;
+  order: 1;
+}
+
+.nav-arrow {
+  font-size: 2.5em;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.15);
+}
+
+.right-arrow {
+  order: 2;
+}
+
+.left-arrow {
+  order: 0;
+}
+
+/* 2nd Year light blue theme */
+body.year-2 {
+  background: #e3f2fd;
+}
+
+body.year-2 footer {
+  background-color: #bbdefb;
+}
+
+body.year-2 .secret-note button {
+  background-color: #64b5f6;
+}
+
+body.year-2 .secret-note button:hover {
+  background-color: #42a5f5;
+}
+
+body.year-2 .note {
+  background: #e1f5fe;
+}
